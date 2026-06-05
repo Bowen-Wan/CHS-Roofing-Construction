@@ -120,7 +120,7 @@ export default function Contact() {
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
+      <section className="relative bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
         <div className="container">
           <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
           <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">
@@ -130,13 +130,13 @@ export default function Contact() {
             Get in touch for a free estimate or emergency service. We respond within 1 business day.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 -mb-px">
+        <div className="absolute bottom-0 left-0 right-0 -mb-px pointer-events-none z-0">
           <SvgDivider color="var(--primary-light)" height={80} />
         </div>
       </section>
 
       {/* Contact Info & Form */}
-      <section className="py-16 md:py-24">
+      <section className="relative py-16 md:py-24 z-10">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {/* Contact Info */}
