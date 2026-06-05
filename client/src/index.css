@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* CHS Roofing Design System */
+/* Pacific Northwest Industrial Minimalism */
+/* Charcoal + Copper, Fraunces + IBM Plex Sans */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,600;72,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -43,83 +49,153 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  /* CHS Roofing Color Palette */
+  --primary-dark: #2a2a2a;
+  --primary-light: #f5f3f0;
+  --accent-copper: #b87333;
+  --accent-copper-dark: #a0622c;
+  --text-primary: #2a2a2a;
+  --text-secondary: #8b8b8b;
+  --text-light: #f5f3f0;
+  --border-copper: #b87333;
+  --slate-gray: #8b8b8b;
+  --slate-light: #d4d4d4;
+  
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+  
+  /* Spacing (8dp grid) */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+  --spacing-3xl: 6rem;
+  --spacing-4xl: 8rem;
+  
+  /* Semantic colors */
+  --primary: var(--accent-copper);
+  --primary-foreground: var(--primary-light);
+  --sidebar-primary: var(--accent-copper);
+  --sidebar-primary-foreground: var(--primary-light);
+  --chart-1: var(--accent-copper);
+  --chart-2: #d4a574;
+  --chart-3: #a0622c;
+  --chart-4: #8b5a2b;
+  --chart-5: #6b4423;
+  --radius: 0.25rem;
+  --background: var(--primary-light);
+  --foreground: var(--text-primary);
+  --card: oklch(0.98 0.001 0);
+  --card-foreground: var(--text-primary);
+  --popover: var(--primary-light);
+  --popover-foreground: var(--text-primary);
+  --secondary: var(--slate-light);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--slate-light);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-copper);
+  --accent-foreground: var(--primary-light);
+  --destructive: #dc2626;
+  --destructive-foreground: var(--primary-light);
+  --border: #e5e5e5;
+  --input: #f9f9f9;
+  --ring: var(--accent-copper);
+  --sidebar: var(--primary-light);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-accent: var(--accent-copper);
+  --sidebar-accent-foreground: var(--primary-light);
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: var(--accent-copper);
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  /* Dark mode not used for this design */
+  --primary: var(--accent-copper);
+  --primary-foreground: var(--primary-light);
+  --sidebar-primary: var(--accent-copper);
+  --sidebar-primary-foreground: var(--primary-light);
+  --background: var(--primary-light);
+  --foreground: var(--text-primary);
+  --card: oklch(0.98 0.001 0);
+  --card-foreground: var(--text-primary);
+  --popover: var(--primary-light);
+  --popover-foreground: var(--text-primary);
+  --secondary: var(--slate-light);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--slate-light);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-copper);
+  --accent-foreground: var(--primary-light);
+  --destructive: #dc2626;
+  --destructive-foreground: var(--primary-light);
+  --border: #e5e5e5;
+  --input: #f9f9f9;
+  --ring: var(--accent-copper);
+  --chart-1: var(--accent-copper);
+  --chart-2: #d4a574;
+  --chart-3: #a0622c;
+  --chart-4: #8b5a2b;
+  --chart-5: #6b4423;
+  --sidebar: var(--primary-light);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-accent: var(--accent-copper);
+  --sidebar-accent-foreground: var(--primary-light);
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: var(--accent-copper);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  
+  html {
+    font-family: 'IBM Plex Sans', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
   body {
     @apply bg-background text-foreground;
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(42, 42, 42, 0.02) 2px,
+        rgba(42, 42, 42, 0.02) 4px
+      );
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  h1 {
+    @apply text-5xl md:text-6xl;
+  }
+  
+  h2 {
+    @apply text-4xl md:text-5xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  p {
+    @apply leading-relaxed;
+    max-width: 70ch;
+  }
+  
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -130,6 +206,27 @@
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
+  }
+  
+  /* Focus ring styling */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--accent-copper);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.1);
+  }
+  
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -173,5 +270,117 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+  
+  /* CHS Roofing Component Utilities */
+  
+  /* Copper accent line */
+  .copper-line {
+    @apply h-1 w-16 bg-[var(--accent-copper)];
+  }
+  
+  /* Copper border accent */
+  .copper-border {
+    @apply border-l-4 border-[var(--accent-copper)];
+  }
+  
+  /* Slate texture background */
+  .slate-texture {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(42, 42, 42, 0.03) 2px,
+        rgba(42, 42, 42, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(42, 42, 42, 0.03) 2px,
+        rgba(42, 42, 42, 0.03) 4px
+      );
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn var(--duration-slow) var(--ease-out) forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp var(--duration-normal) var(--ease-out) forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn var(--duration-normal) var(--ease-out) forwards;
+  }
+  
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 50ms; }
+  .stagger-3 { animation-delay: 100ms; }
+  .stagger-4 { animation-delay: 150ms; }
+  .stagger-5 { animation-delay: 200ms; }
+  
+  /* Hover effects */
+  .hover-copper-scale {
+    @apply transition-all duration-150 ease-out hover:scale-105 hover:shadow-lg;
+  }
+  
+  .hover-copper-glow {
+    @apply transition-all duration-200 ease-out hover:shadow-[0_0_20px_rgba(184,115,51,0.3)];
+  }
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
   }
 }
