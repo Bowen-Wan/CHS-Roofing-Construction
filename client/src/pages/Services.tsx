@@ -6,8 +6,9 @@
 
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { SvgDivider } from '@/components/SvgDivider';
 import { CheckCircle } from 'lucide-react';
+import { RoofLayers } from '@/components/RoofLayers';
+import { PLACEHOLDER_PHOTOS } from '@/data/photos';
 
 export default function Services() {
   const serviceCategories = [
@@ -79,8 +80,15 @@ export default function Services() {
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
-        <div className="container">
+      <section className="relative overflow-hidden bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
+        {/* Background photo (temporary stock placeholder, see data/photos.ts) */}
+        <img
+          src={PLACEHOLDER_PHOTOS.roofTexture.src}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="container relative z-10">
           <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
           <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">
             Our Services
@@ -89,10 +97,10 @@ export default function Services() {
             Comprehensive roofing, repair, and maintenance services for residential properties across Metro Vancouver.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 -mb-px">
-          <SvgDivider color="var(--primary-light)" height={80} />
-        </div>
       </section>
+
+      {/* Exploded roof layers (scroll-driven, fake 3D) */}
+      <RoofLayers />
 
       {/* Services by Category */}
       {serviceCategories.map((category, catIdx) => (
@@ -193,7 +201,7 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[var(--accent-copper)] text-[var(--primary-light)] py-16 md:py-20">
+      <section className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] py-16 md:py-20">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">
             Ready to Get Started?
@@ -201,13 +209,9 @@ export default function Services() {
           <p className="text-lg mb-8 max-w-2xl mx-auto opacity-95">
             Contact us today for a free estimate on your roofing project.
           </p>
-          <Link href="/contact">
-            <a>
-              <Button className="bg-[var(--primary-light)] text-[var(--accent-copper)] hover:bg-gray-100 font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
-                Get Free Estimate
-              </Button>
-            </a>
-          </Link>
+          <Button asChild className="bg-[var(--primary-light)] text-[var(--accent-copper-strong)] hover:bg-white font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
+              <Link href="/contact">Get Free Estimate</Link>
+            </Button>
         </div>
       </section>
     </main>

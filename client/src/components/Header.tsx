@@ -26,27 +26,26 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex flex-col gap-0.5 group">
           <span className="text-2xl font-bold text-[var(--text-primary)] font-serif">CHS</span>
-          <span className="text-xs font-semibold text-[var(--accent-copper)] tracking-widest">ROOFING</span>
+          <span className="text-xs font-semibold text-[var(--accent-copper-strong)] tracking-widest">ROOFING</span>
           <div className="h-0.5 w-12 bg-[var(--accent-copper)] transform origin-left transition-transform duration-300 group-hover:scale-x-110" />
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-sm font-medium text-[var(--text-primary)] transition-colors duration-200 hover:text-[var(--accent-copper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-copper)]">
+            <Link key={item.href} href={item.href} className="text-sm font-medium text-[var(--text-primary)] transition-colors duration-200 hover:text-[var(--accent-copper-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-copper)]">
               {item.label}
             </Link>
           ))}
         </nav>
 
         {/* CTA Button */}
-        <Link href="/contact" className="hidden md:block">
-          <Button
-            className="bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] transition-all duration-200 font-semibold"
-          >
-            Free Estimate
-          </Button>
-        </Link>
+        <Button
+          asChild
+          className="hidden md:inline-flex bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] transition-all duration-200 font-semibold"
+        >
+          <Link href="/contact">Free Estimate</Link>
+        </Button>
 
         {/* Mobile Menu Toggle */}
         <button
@@ -67,19 +66,20 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-copper)] transition-colors py-2 border-l-4 border-transparent hover:border-[var(--accent-copper)] pl-3"
+                className="block text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-copper-strong)] transition-colors py-2 border-l-4 border-transparent hover:border-[var(--accent-copper)] pl-3"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-              <Button
-                className="w-full bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] transition-all duration-200 font-semibold mt-2"
-              >
+            <Button
+              asChild
+              className="w-full bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] transition-all duration-200 font-semibold mt-2"
+            >
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
                 Free Estimate
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </nav>
       )}
