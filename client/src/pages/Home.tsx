@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { SvgDivider, SvgDividerInverted } from '@/components/SvgDivider';
 import { CheckCircle, Shield, Users, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { ReviewCard } from '@/components/ReviewCard';
+import { reviews } from '@/data/reviews';
 
 export default function Home() {
   const [animateHero, setAnimateHero] = useState(false);
@@ -216,46 +218,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Customer Reviews (real reviews only, see client/src/data/reviews.ts) */}
       <section className="py-16 md:py-24">
         <div className="container">
-          <div className="mb-12">
-            <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-[var(--text-primary)] mb-4">
-              What Customers Say
-            </h2>
+          <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-[var(--text-primary)] mb-4">
+                What Customers Say
+              </h2>
+              <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
+                {reviews.length > 0
+                  ? 'Reviews from homeowners Peter has worked for.'
+                  : 'We only post reviews from real customers. Had work done with us? Be one of the first.'}
+              </p>
+            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="self-start md:self-auto border-[var(--accent-copper)] text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-[var(--primary-light)] font-semibold px-8 py-3"
+            >
+              <Link href="/reviews">{reviews.length > 0 ? 'All reviews' : 'Leave a review'}</Link>
+            </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                text: "Peter showed up on time, did excellent work, and cleaned up after himself. Very professional and fair pricing.",
-                author: "Sarah M.",
-                location: "Surrey",
-              },
-              {
-                text: "We needed emergency repairs after a storm. Peter was there within hours and fixed everything properly. Highly recommend.",
-                author: "David L.",
-                location: "Vancouver",
-              },
-              {
-                text: "My parents appreciated that Peter speaks Mandarin. He explained everything clearly and the work quality is outstanding.",
-                author: "Jennifer W.",
-                location: "Richmond",
-              },
-            ].map((testimonial, i) => (
-              <div
-                key={i}
-                className="bg-white border-l-4 border-[var(--accent-copper)] p-6 rounded-sm shadow-sm hover:shadow-md transition-all duration-300"
-              >
-                <p className="text-[var(--text-secondary)] mb-4 italic leading-relaxed">
-                  "{testimonial.text}"
-                </p>
-                <p className="font-semibold text-[var(--text-primary)]">{testimonial.author}</p>
-                <p className="text-sm text-[var(--text-secondary)]">{testimonial.location}</p>
-              </div>
-            ))}
-          </div>
+          {reviews.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {reviews.slice(0, 3).map((review, i) => (
+                <ReviewCard key={i} review={review} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
