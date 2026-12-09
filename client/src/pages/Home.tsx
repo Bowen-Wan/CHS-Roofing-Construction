@@ -221,7 +221,7 @@ export default function Home() {
       {/* Customer Reviews (real reviews only, see client/src/data/reviews.ts) */}
       <section className="py-16 md:py-24">
         <div className="container">
-          <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div className={`${reviews.length > 0 ? 'mb-12' : ''} flex flex-col md:flex-row md:items-end md:justify-between gap-6`}>
             <div>
               <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
               <h2 className="text-4xl md:text-5xl font-serif font-bold text-[var(--text-primary)] mb-4">
