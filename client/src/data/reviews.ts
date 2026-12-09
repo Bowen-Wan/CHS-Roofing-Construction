@@ -1,39 +1,27 @@
 /**
- * Customer reviews
+ * Published customer reviews.
  *
- * Only add reviews from real customers, with their permission, copied word for word.
- * Leave this list empty until then: the Reviews section shows a
- * "be one of our first reviews" prompt while it is empty.
+ * Only add reviews that real customers sent in (through the form on /reviews or elsewhere)
+ * and agreed to have published. Copy their words exactly.
  *
- * Example entry:
+ * Example:
  * {
- *   quote: 'Exact words from the customer.',
- *   name: 'First name + last initial',
- *   area: 'Richmond',
- *   job: 'Torch-on re-roof',
- *   date: '2026-11',
- *   source: 'Google',              // where the review was posted, if anywhere
- *   sourceUrl: 'https://...',      // link to the original review, if public
- *   lang: 'zh',                    // set for a review written in Mandarin
- *   translation: 'English translation shown on toggle',
- *   photo: 'https://...',          // optional photo of that job
+ *   name: 'Sarah M.',          // first name + last initial
+ *   area: 'Surrey',
+ *   job: 'Asphalt shingle re-roof',
+ *   rating: 5,
+ *   text: 'Their exact words.',
+ *   date: '2026-11',           // YYYY-MM
  * }
  */
 
 export type Review = {
-  quote: string;
   name: string;
   area: string;
   job: string;
-  date: string; // YYYY-MM
-  source?: string;
-  sourceUrl?: string;
-  lang?: 'en' | 'zh';
-  translation?: string;
-  photo?: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  text: string;
+  date: string;
 };
 
 export const reviews: Review[] = [];
-
-/** Set to the Google Business Profile "write a review" link once it exists. */
-export const REVIEW_LINK: string | null = null;

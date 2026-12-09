@@ -10,14 +10,12 @@ import { SvgDivider } from '@/components/SvgDivider';
 import { Phone, Mail, MapPin, Clock, AlertCircle, CheckCircle } from 'lucide-react';
 
 export default function Contact() {
-  // Arriving from the Reviews section (/contact?topic=review) pre-fills the form for feedback.
-  const isReview = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('topic') === 'review';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    serviceType: isReview ? 'Customer Review' : '',
-    message: isReview ? 'Job type and area: \n\nHow it went: \n\nOK to show my first name and last initial on the website? (yes/no): ' : '',
+    serviceType: '',
+    message: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -33,7 +31,6 @@ export default function Contact() {
     'Gutter & Drainage',
     'Emergency Repair',
     'Painting Services',
-    'Customer Review',
     'Other',
   ];
 
@@ -159,7 +156,7 @@ export default function Contact() {
                     <p className="font-semibold text-[var(--text-primary)] mb-1">Phone</p>
                     <a
                       href="tel:+17783213385"
-                      className="text-[var(--accent-copper-strong)] hover:text-[var(--accent-copper-deep)] transition-colors font-semibold"
+                      className="text-[var(--accent-copper)] hover:text-[var(--accent-copper-dark)] transition-colors font-semibold"
                     >
                       778 321 3385
                     </a>
@@ -173,7 +170,7 @@ export default function Contact() {
                     <p className="font-semibold text-[var(--text-primary)] mb-1">Email</p>
                     <a
                       href="mailto:chspeter2016@gmail.com"
-                      className="text-[var(--accent-copper-strong)] hover:text-[var(--accent-copper-deep)] transition-colors font-semibold"
+                      className="text-[var(--accent-copper)] hover:text-[var(--accent-copper-dark)] transition-colors font-semibold"
                     >
                       chspeter2016@gmail.com
                     </a>
@@ -199,7 +196,7 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold text-[var(--text-primary)] mb-1">Hours</p>
                     <p className="text-[var(--text-secondary)] mb-2">Mon–Fri: 7am–6pm</p>
-                    <p className="text-[var(--accent-copper-strong)] font-semibold">24/7 Emergency</p>
+                    <p className="text-[var(--accent-copper)] font-semibold">24/7 Emergency</p>
                   </div>
                 </div>
               </div>
@@ -367,7 +364,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] font-semibold py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] font-semibold py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                   </Button>
@@ -384,12 +381,12 @@ export default function Contact() {
           <div className="flex items-center gap-4">
             <Phone size={32} className="text-[var(--accent-copper)] flex-shrink-0" />
             <div>
-              <p className="text-sm uppercase tracking-widest text-[var(--accent-copper-light)] font-semibold mb-1">
+              <p className="text-sm uppercase tracking-widest text-[var(--accent-copper)] font-semibold mb-1">
                 24/7 Emergency
               </p>
               <p className="text-2xl md:text-3xl font-serif font-bold">
                 Need immediate help? Call{' '}
-                <a href="tel:+17783213385" className="text-[var(--accent-copper-light)] hover:text-white transition-colors">
+                <a href="tel:+17783213385" className="text-[var(--accent-copper)] hover:text-white transition-colors">
                   778 321 3385
                 </a>
               </p>

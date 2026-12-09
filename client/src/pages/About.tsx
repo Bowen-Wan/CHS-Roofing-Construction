@@ -47,9 +47,13 @@ export default function About() {
               <p className="text-lg text-[var(--text-secondary)] mb-6 leading-relaxed">
                 Based in Delta, BC, Peter speaks both English and Mandarin, making it easy for families of all backgrounds to communicate clearly about their roofing needs.
               </p>
-              <Button asChild className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] font-semibold px-8 py-3">
-              <Link href="/contact">Contact Peter</Link>
-            </Button>
+              <Link href="/contact">
+                <a>
+                  <Button className="bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] font-semibold px-8 py-3">
+                    Contact Peter
+                  </Button>
+                </a>
+              </Link>
             </div>
 
             {/* Visual */}
@@ -203,7 +207,7 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] py-16 md:py-20">
+      <section className="bg-[var(--accent-copper)] text-[var(--primary-light)] py-16 md:py-20">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">
             Ready to Work with Peter?
@@ -211,9 +215,13 @@ export default function About() {
           <p className="text-lg mb-8 max-w-2xl mx-auto opacity-95">
             Contact us today for a free estimate. We respond within 1 business day.
           </p>
-          <Button asChild className="bg-[var(--primary-light)] text-[var(--accent-copper-strong)] hover:bg-white font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
-              <Link href="/contact">Get Your Free Estimate</Link>
-            </Button>
+          <Link href="/contact">
+            <a>
+              <Button className="bg-[var(--primary-light)] text-[var(--accent-copper)] hover:bg-gray-100 font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
+                Get Your Free Estimate
+              </Button>
+            </a>
+          </Link>
         </div>
       </section>
     </main>

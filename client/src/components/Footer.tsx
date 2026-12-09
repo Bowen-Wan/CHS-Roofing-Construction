@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-12">
           {/* Company Info */}
           <div>
-            <h3 className="text-lg font-serif font-bold mb-4 text-[var(--accent-copper-light)]">CHS Roofing</h3>
+            <h3 className="text-lg font-serif font-bold mb-4 text-[var(--accent-copper)]">CHS Roofing</h3>
             <p className="text-sm leading-relaxed text-gray-300 mb-4">
               Professional roofing & construction services serving Metro Vancouver and the Fraser Valley.
             </p>
@@ -25,22 +25,22 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper-light)]">Contact</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper)]">Contact</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <Phone size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper-light)]" />
-                <a href="tel:+17783213385" className="hover:text-[var(--accent-copper-light)] transition-colors">
+                <Phone size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper)]" />
+                <a href="tel:+17783213385" className="hover:text-[var(--accent-copper)] transition-colors">
                   778 321 3385
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper-light)]" />
-                <a href="mailto:chspeter2016@gmail.com" className="hover:text-[var(--accent-copper-light)] transition-colors">
+                <Mail size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper)]" />
+                <a href="mailto:chspeter2016@gmail.com" className="hover:text-[var(--accent-copper)] transition-colors">
                   chspeter2016@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper-light)]" />
+                <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[var(--accent-copper)]" />
                 <span>11808 Woodlynn Court<br />Delta, BC V4E 3G6</span>
               </li>
             </ul>
@@ -48,25 +48,29 @@ export function Footer() {
 
           {/* Hours */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper-light)]">Hours</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper)]">Hours</h4>
             <ul className="space-y-2 text-sm">
               <li className="flex items-center gap-2">
-                <Clock size={16} className="text-[var(--accent-copper-light)]" />
+                <Clock size={16} className="text-[var(--accent-copper)]" />
                 <span>Mon–Fri: 7am–6pm</span>
               </li>
               <li className="text-gray-300">
-                <span className="text-[var(--accent-copper-light)] font-semibold">24/7 Emergency</span> response available
+                <span className="text-[var(--accent-copper)] font-semibold">24/7 Emergency</span> response available
               </li>
             </ul>
           </div>
 
           {/* Service Areas */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper-light)]">Service Areas</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-4 text-[var(--accent-copper)]">Service Areas</h4>
             <p className="text-sm text-gray-300 mb-3">
               Delta, Surrey, Burnaby, Richmond, Vancouver, White Rock, Coquitlam, Langley, Maple Ridge, Pitt Meadows
             </p>
-            <Link href="/areas" className="text-sm text-[var(--accent-copper-light)] hover:text-white transition-colors font-medium">View all areas →</Link>
+            <Link href="/areas">
+              <a className="text-sm text-[var(--accent-copper)] hover:text-white transition-colors font-medium">
+                View all areas →
+              </a>
+            </Link>
           </div>
         </div>
 
