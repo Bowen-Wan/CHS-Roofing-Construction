@@ -13,7 +13,7 @@ export default function About() {
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[var(--primary-dark)] text-[var(--text-light)] py-16 md:py-24">
         <div className="container">
           <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
           <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">
