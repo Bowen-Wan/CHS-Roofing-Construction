@@ -54,12 +54,8 @@
   --primary-light: #f5f3f0;
   --accent-copper: #b87333;
   --accent-copper-dark: #a0622c;
-  /* Text-safe copper shades (WCAG AA 4.5:1). --accent-copper stays for lines, icons and large type. */
-  --accent-copper-strong: #96561f; /* copper text/buttons on light backgrounds: 5.2:1 */
-  --accent-copper-deep: #7a4417;   /* hover state for strong */
-  --accent-copper-light: #d08b4c;  /* copper text on charcoal: 5.1:1 */
   --text-primary: #2a2a2a;
-  --text-secondary: #666666; /* was #8b8b8b (3.1:1, failed AA); now 5.2:1 on cream */
+  --text-secondary: #8b8b8b;
   --text-light: #f5f3f0;
   --border-copper: #b87333;
   --slate-gray: #8b8b8b;
@@ -235,19 +231,6 @@
 }
 
 @layer components {
-  /* Reviews empty state: blank cards fanned out in perspective (fake 3D) */
-  .review-stack {
-    perspective: 900px;
-  }
-  .review-stack-card {
-    transform: rotateX(18deg) rotateZ(calc(var(--i) * -4deg)) translate3d(calc(var(--i) * 14px), calc(var(--i) * 22px), calc(var(--i) * -60px));
-    transform-origin: 50% 100%;
-    transition: transform 400ms var(--ease-out);
-  }
-  .review-stack:hover .review-stack-card {
-    transform: rotateX(10deg) rotateZ(calc(var(--i) * -7deg)) translate3d(calc(var(--i) * 26px), calc(var(--i) * 30px), calc(var(--i) * -80px));
-  }
-
   /**
    * Custom container utility that centers content and adds responsive padding.
    *

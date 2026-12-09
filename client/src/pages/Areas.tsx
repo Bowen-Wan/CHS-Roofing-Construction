@@ -61,7 +61,7 @@ export default function Areas() {
                 key={i}
                 className={`p-6 rounded-sm text-center transition-all duration-300 hover:shadow-lg ${
                   area.region === 'Home Base'
-                    ? 'bg-[var(--accent-copper-strong)] text-[var(--primary-light)] border-2 border-[var(--accent-copper-strong)]'
+                    ? 'bg-[var(--accent-copper)] text-[var(--primary-light)] border-2 border-[var(--accent-copper)]'
                     : 'bg-[var(--primary-light)] border-2 border-[#e5e5e5] text-[var(--text-primary)] hover:border-[var(--accent-copper)]'
                 }`}
               >
@@ -166,7 +166,7 @@ export default function Areas() {
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] py-16 md:py-20">
+      <section className="bg-[var(--accent-copper)] text-[var(--primary-light)] py-16 md:py-20">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">
             Not Sure If We Serve Your Area?
@@ -175,12 +175,18 @@ export default function Areas() {
             Contact us directly. We may be able to help even if your area isn't listed above.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-[var(--primary-light)] text-[var(--accent-copper-strong)] hover:bg-white font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
-              <a href="tel:+17783213385">Call 778 321 3385</a>
-            </Button>
-            <Button asChild className="bg-[var(--primary-light)] text-[var(--accent-copper-strong)] hover:bg-white font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
-              <Link href="/contact">Contact Form</Link>
-            </Button>
+            <a href="tel:+17783213385">
+              <Button className="bg-[var(--primary-light)] text-[var(--accent-copper)] hover:bg-gray-100 font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
+                Call 778 321 3385
+              </Button>
+            </a>
+            <Link href="/contact">
+              <a>
+                <Button className="bg-[var(--primary-light)] text-[var(--accent-copper)] hover:bg-gray-100 font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
+                  Contact Form
+                </Button>
+              </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -9,8 +9,6 @@ import { Button } from '@/components/ui/button';
 import { SvgDivider, SvgDividerInverted } from '@/components/SvgDivider';
 import { CheckCircle, Shield, Users, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Reviews } from '@/components/Reviews';
-import { PLACEHOLDER_PHOTOS } from '@/data/photos';
 
 export default function Home() {
   const [animateHero, setAnimateHero] = useState(false);
@@ -23,15 +21,6 @@ export default function Home() {
     <main id="main-content" className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-[var(--primary-dark)] text-[var(--text-light)] py-20 md:py-32 overflow-hidden">
-        {/* Background photo (temporary stock placeholder, see data/photos.ts) */}
-        <img
-          src={PLACEHOLDER_PHOTOS.heroRoof.src}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-dark)] via-[var(--primary-dark)]/85 to-[var(--primary-dark)]/40" />
         {/* Subtle texture overlay */}
         <div className="absolute inset-0 opacity-5" style={{
           backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)',
@@ -82,12 +71,20 @@ export default function Home() {
                 transitionDelay: '200ms',
               }}
             >
-              <Button asChild className="w-full sm:w-auto bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] text-lg px-8 py-6 font-semibold transition-all duration-200 hover:scale-105">
-              <Link href="/contact">Get Free Estimate</Link>
-            </Button>
-              <Button asChild variant="outline" className="w-full sm:w-auto border-[var(--accent-copper-light)] text-[var(--accent-copper-light)] hover:bg-[var(--accent-copper-strong)] hover:border-[var(--accent-copper-strong)] hover:text-[var(--primary-light)] text-lg px-8 py-6 font-semibold transition-all duration-200">
-              <Link href="/services">View Services</Link>
-            </Button>
+              <Link href="/contact">
+                <a>
+                  <Button className="w-full sm:w-auto bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] text-lg px-8 py-6 font-semibold transition-all duration-200 hover:scale-105">
+                    Get Free Estimate
+                  </Button>
+                </a>
+              </Link>
+              <Link href="/services">
+                <a>
+                  <Button variant="outline" className="w-full sm:w-auto border-[var(--accent-copper)] text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-[var(--primary-light)] text-lg px-8 py-6 font-semibold transition-all duration-200">
+                    View Services
+                  </Button>
+                </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -142,24 +139,17 @@ export default function Home() {
           {/* Services Grid - Varied sizes */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {/* Large card */}
-            <div className="md:col-span-2 bg-white border border-[#e5e5e5] rounded-sm overflow-hidden hover:shadow-lg transition-[box-shadow,border-color] duration-300 hover:border-[var(--accent-copper)] flex flex-col sm:flex-row">
-              {/* Temporary stock placeholder, see data/photos.ts */}
-              <img
-                src={PLACEHOLDER_PHOTOS.house.src}
-                alt={PLACEHOLDER_PHOTOS.house.alt}
-                width={640}
-                height={480}
-                loading="lazy"
-                className="w-full sm:w-2/5 aspect-[4/3] sm:aspect-auto object-cover"
-              />
-              <div className="p-8">
-                <div className="h-1 w-12 bg-[var(--accent-copper)] mb-4" />
-                <h3 className="text-2xl font-serif font-bold text-[var(--text-primary)] mb-3">Roofing Installation & Repair</h3>
-                <p className="text-[var(--text-secondary)] mb-4">
-                  Asphalt shingles, cedar roofing, torch-on, and tile. Complete installations, repairs, and re-roofing with warranty on every job.
-                </p>
-                <Link href="/services" className="inline-flex items-center min-h-11 text-[var(--accent-copper-strong)] font-semibold hover:text-[var(--accent-copper-deep)] transition-colors">Learn more →</Link>
-              </div>
+            <div className="md:col-span-2 bg-white border border-[#e5e5e5] p-8 rounded-sm hover:shadow-lg transition-all duration-300 hover:border-[var(--accent-copper)]">
+              <div className="h-1 w-12 bg-[var(--accent-copper)] mb-4" />
+              <h3 className="text-2xl font-serif font-bold text-[var(--text-primary)] mb-3">Roofing Installation & Repair</h3>
+              <p className="text-[var(--text-secondary)] mb-4">
+                Asphalt shingles, cedar roofing, torch-on, and tile. Complete installations, repairs, and re-roofing with warranty on every job.
+              </p>
+              <Link href="/services">
+                <a className="text-[var(--accent-copper)] font-semibold hover:text-[var(--accent-copper-dark)] transition-colors">
+                  Learn more →
+                </a>
+              </Link>
             </div>
 
             {/* Small card */}
@@ -193,9 +183,13 @@ export default function Home() {
           </div>
 
           <div className="mt-8 text-center">
-            <Button asChild className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] font-semibold px-8 py-3">
-              <Link href="/services">View All Services</Link>
-            </Button>
+            <Link href="/services">
+              <a>
+                <Button className="bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] font-semibold px-8 py-3">
+                  View All Services
+                </Button>
+              </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -211,18 +205,62 @@ export default function Home() {
             <p className="text-lg text-gray-300 mb-6 max-w-2xl">
               Free estimates and emergency response available across all service areas. Same-day response to emergency calls.
             </p>
-            <Button asChild className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-deep)] font-semibold px-8 py-3">
-              <Link href="/areas">View Service Areas</Link>
-            </Button>
+            <Link href="/areas">
+              <a>
+                <Button className="bg-[var(--accent-copper)] text-[var(--primary-light)] hover:bg-[var(--accent-copper-dark)] font-semibold px-8 py-3">
+                  View Service Areas
+                </Button>
+              </a>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Reviews: real customers only, see client/src/data/reviews.ts */}
-      <Reviews />
+      {/* Testimonials */}
+      <section className="py-16 md:py-24">
+        <div className="container">
+          <div className="mb-12">
+            <div className="h-1 w-16 bg-[var(--accent-copper)] mb-6" />
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-[var(--text-primary)] mb-4">
+              What Customers Say
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                text: "Peter showed up on time, did excellent work, and cleaned up after himself. Very professional and fair pricing.",
+                author: "Sarah M.",
+                location: "Surrey",
+              },
+              {
+                text: "We needed emergency repairs after a storm. Peter was there within hours and fixed everything properly. Highly recommend.",
+                author: "David L.",
+                location: "Vancouver",
+              },
+              {
+                text: "My parents appreciated that Peter speaks Mandarin. He explained everything clearly and the work quality is outstanding.",
+                author: "Jennifer W.",
+                location: "Richmond",
+              },
+            ].map((testimonial, i) => (
+              <div
+                key={i}
+                className="bg-white border-l-4 border-[var(--accent-copper)] p-6 rounded-sm shadow-sm hover:shadow-md transition-all duration-300"
+              >
+                <p className="text-[var(--text-secondary)] mb-4 italic leading-relaxed">
+                  "{testimonial.text}"
+                </p>
+                <p className="font-semibold text-[var(--text-primary)]">{testimonial.author}</p>
+                <p className="text-sm text-[var(--text-secondary)]">{testimonial.location}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Final CTA */}
-      <section className="bg-[var(--accent-copper-strong)] text-[var(--primary-light)] py-16 md:py-20">
+      <section className="bg-[var(--accent-copper)] text-[var(--primary-light)] py-16 md:py-20">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">
             Ready to Get Started?
@@ -230,9 +268,13 @@ export default function Home() {
           <p className="text-lg mb-8 max-w-2xl mx-auto opacity-95">
             Contact us today for a free estimate. We respond within 1 business day.
           </p>
-          <Button asChild className="bg-[var(--primary-light)] text-[var(--accent-copper-strong)] hover:bg-white font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
-              <Link href="/contact">Get Your Free Estimate</Link>
-            </Button>
+          <Link href="/contact">
+            <a>
+              <Button className="bg-[var(--primary-light)] text-[var(--accent-copper)] hover:bg-gray-100 font-semibold px-8 py-3 text-lg transition-all duration-200 hover:scale-105">
+                Get Your Free Estimate
+              </Button>
+            </a>
+          </Link>
         </div>
       </section>
     </main>
